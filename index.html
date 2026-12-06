@@ -34,11 +34,9 @@
   .theme-bar{position:sticky;top:0;z-index:50;padding:8px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background-color .35s ease,border-color .35s ease}
   body[data-mode="badge"] .theme-bar{background:rgba(6,35,26,.92);border-bottom:1px solid rgba(201,162,75,.45)}
   body[data-mode="classic"] .theme-bar{background:rgba(250,245,236,.92);border-bottom:1px solid #e4d9c3}
-  .theme-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .theme-label{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-  body[data-mode="badge"] .theme-label{color:var(--gold-light)}
-  body[data-mode="classic"] .theme-label{color:var(--pine)}
-  .toggle{margin-left:auto;display:flex;padding:4px;border-radius:999px;gap:4px}
+  .theme-inner{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+  .theme-group{display:flex;align-items:center;margin-left:auto}
+  .toggle{display:flex;padding:4px;border-radius:999px;gap:4px}
   body[data-mode="badge"] .toggle{background:#0d2f23;border:1px solid rgba(201,162,75,.55)}
   body[data-mode="classic"] .toggle{background:#efe7d5;border:1px solid #ddd0b2}
   .toggle button{border:0;background:transparent;cursor:pointer;font:inherit;font-size:.88rem;font-weight:700;padding:10px 18px;border-radius:999px;min-height:44px;transition:background-color .25s ease,color .25s ease}
@@ -224,7 +222,6 @@
   /* Sakura theme — soft spring: blush pink + white, deep plum text */
   body[data-mode="sakura"]{background:#fdf6f3;color:#40222f}
   body[data-mode="sakura"] .theme-bar{background:rgba(253,246,243,.94);border-bottom:1px solid #f0d3da}
-  body[data-mode="sakura"] .theme-label{color:#57293e}
   body[data-mode="sakura"] .toggle button[aria-pressed="true"]{background:#57293e;color:#fff}
   body[data-mode="sakura"] .toggle{background:#f9e6ea;border:1px solid #ecc6d0}
   body[data-mode="sakura"] .toggle button{color:#7a4a5c}
@@ -269,6 +266,66 @@
   body[data-mode="sakura"] footer{border-top:1px solid #f0d3da;color:#8a6572}
   body[data-mode="sakura"] footer .f-brand{color:#57293e}
   body[data-mode="sakura"] footer a{color:#57293e}
+
+  /* ============ MAIN MENU BAR (in sticky header) ============ */
+  .nav-toggle{display:none;align-items:center;gap:8px;border-radius:999px;cursor:pointer;font:inherit;font-size:.92rem;font-weight:800;padding:10px 16px;min-height:44px;line-height:1}
+  .nav-toggle .burger{font-size:1.15rem;line-height:1}
+  .main-nav{position:relative}
+  .nav-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+  .nav-list>li{position:relative;margin:0}
+  .nav-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:0;background:transparent;cursor:pointer;font:inherit;font-size:.93rem;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap;line-height:1.2}
+  .nav-link .chev{font-size:.72rem;line-height:1;transition:transform .2s ease}
+  .has-dropdown.open .nav-link .chev{transform:rotate(180deg)}
+  .dropdown{list-style:none;margin:0;padding:8px;min-width:272px;border-radius:14px;display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:60}
+  .dropdown li{margin:0}
+  .dropdown a{display:flex;flex-direction:column;gap:1px;padding:11px 12px;border-radius:10px;text-decoration:none;min-height:44px;justify-content:center}
+  .dropdown .school-name{font-weight:700;font-size:.96rem;line-height:1.25}
+  .dropdown .school-domain{font-size:.8rem;line-height:1.3;opacity:.78;font-weight:600}
+  .has-dropdown.open .dropdown{display:block}
+  @media (hover:hover) and (min-width:761px){
+    .has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown{display:block}
+    .has-dropdown:hover .nav-link .chev{transform:rotate(180deg)}
+  }
+  /* Badge theme */
+  body[data-mode="badge"] .nav-toggle{background:#0d2f23;border:1px solid rgba(201,162,75,.55);color:var(--gold-light)}
+  body[data-mode="badge"] .nav-link{color:#e9dfc0}
+  body[data-mode="badge"] .nav-link:hover,body[data-mode="badge"] .nav-link:focus-visible{background:rgba(201,162,75,.16);color:var(--gold-light)}
+  body[data-mode="badge"] .dropdown{background:#0a3527;border:1px solid rgba(201,162,75,.55);box-shadow:0 18px 36px rgba(0,0,0,.42)}
+  body[data-mode="badge"] .dropdown a{color:#f2e9cd}
+  body[data-mode="badge"] .dropdown a:hover,body[data-mode="badge"] .dropdown a:focus-visible{background:rgba(201,162,75,.14)}
+  body[data-mode="badge"] .dropdown .school-name{color:#fdf6df}
+  /* Classic theme */
+  body[data-mode="classic"] .nav-toggle{background:#efe7d5;border:1px solid #ddd0b2;color:var(--pine)}
+  body[data-mode="classic"] .nav-link{color:var(--pine)}
+  body[data-mode="classic"] .nav-link:hover,body[data-mode="classic"] .nav-link:focus-visible{background:#efe7d5;color:var(--pine-ink)}
+  body[data-mode="classic"] .dropdown{background:#fff;border:1px solid #e4d9c3;box-shadow:0 18px 36px rgba(64,50,16,.14)}
+  body[data-mode="classic"] .dropdown a{color:var(--ink)}
+  body[data-mode="classic"] .dropdown a:hover,body[data-mode="classic"] .dropdown a:focus-visible{background:#faf3e2}
+  body[data-mode="classic"] .dropdown .school-name{color:var(--pine-ink)}
+  /* Sakura theme */
+  body[data-mode="sakura"] .nav-toggle{background:#f9e6ea;border:1px solid #ecc6d0;color:#57293e}
+  body[data-mode="sakura"] .nav-link{color:#57293e}
+  body[data-mode="sakura"] .nav-link:hover,body[data-mode="sakura"] .nav-link:focus-visible{background:#f9e6ea;color:#40222f}
+  body[data-mode="sakura"] .dropdown{background:#fff;border:1px solid #f0d3da;box-shadow:0 18px 36px rgba(120,50,80,.14)}
+  body[data-mode="sakura"] .dropdown a{color:#40222f}
+  body[data-mode="sakura"] .dropdown a:hover,body[data-mode="sakura"] .dropdown a:focus-visible{background:#fdf0f3}
+  body[data-mode="sakura"] .dropdown .school-name{color:#57293e}
+  /* Anchor offset for the sticky header */
+  #about,#contact{scroll-margin-top:96px}
+  /* Phone: hamburger + drop-down panel, big tap targets */
+  @media (max-width:760px){
+    .nav-toggle{display:inline-flex}
+    .main-nav{order:4;flex-basis:100%;width:100%;display:none}
+    .main-nav.open{display:block}
+    .nav-list{flex-direction:column;align-items:stretch;gap:2px;padding:10px 0 6px}
+    .nav-link{width:100%;justify-content:space-between;padding:13px 14px;font-size:1rem;min-height:48px;border-radius:12px}
+    a.nav-link{justify-content:flex-start}
+    .dropdown{position:static;min-width:0;width:100%;box-shadow:none !important;margin:2px 0 4px;padding:6px}
+    .dropdown a{padding:12px 12px;min-height:48px}
+    body[data-mode="badge"] .nav-list{border-top:1px solid rgba(201,162,75,.35)}
+    body[data-mode="classic"] .nav-list{border-top:1px solid #e4d9c3}
+    body[data-mode="sakura"] .nav-list{border-top:1px solid #f0d3da}
+  }
 
   /* ============ APPENDED SITE FOOTER (approved footer sample, verbatim styling) ============ */
   footer.site-footer{
@@ -347,14 +404,32 @@
   </defs>
 </svg>
 
-<!-- ======== THEME PICKER ======== -->
-<div class="theme-bar">
+<!-- ======== STICKY HEADER: MENU + THEME PICKER ======== -->
+<div class="theme-bar" id="top">
   <div class="wrap theme-inner">
-    <span class="theme-label" id="theme-label">Theme</span>
-    <div class="toggle" role="group" aria-labelledby="theme-label">
-      <button type="button" id="btn-classic" aria-pressed="false">Classic</button>
-      <button type="button" id="btn-badge" aria-pressed="true">Badge</button>
-      <button type="button" id="btn-sakura" aria-pressed="false">Sakura</button>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav"><span class="burger" aria-hidden="true">☰</span> Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main menu">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#top">Home</a></li>
+        <li class="has-dropdown" id="schools-item">
+          <button type="button" class="nav-link dropdown-btn" id="schools-btn" aria-expanded="false" aria-haspopup="true">Schools <span class="chev" aria-hidden="true">▾</span></button>
+          <ul class="dropdown" aria-labelledby="schools-btn">
+            <!-- Schools list — to add a future school, copy one <li> line below and change its name, link and domain. -->
+            <li><a href="https://drive.peakademy.com"><span class="school-name">Japan Drive Sensei</span><span class="school-domain">drive.peakademy.com</span></a></li>
+            <li><a href="https://nihongo.peakademy.com"><span class="school-name">Nihongo Buddy</span><span class="school-domain">nihongo.peakademy.com</span></a></li>
+            <li><a href="https://gaimenkirikae.peakademy.com"><span class="school-name">Gaimen Kirikae</span><span class="school-domain">gaimenkirikae.peakademy.com</span></a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="theme-group">
+      <div class="toggle" role="group" aria-label="Theme">
+        <button type="button" id="btn-classic" aria-pressed="false">Classic</button>
+        <button type="button" id="btn-badge" aria-pressed="true">Badge</button>
+        <button type="button" id="btn-sakura" aria-pressed="false">Sakura</button>
+      </div>
     </div>
   </div>
 </div>
@@ -600,12 +675,12 @@
         </ul>
       </div>
 
-      <div class="f-col">
+      <div class="f-col" id="about">
         <h3>About Us</h3>
         <p>Peakademy was built by a foreign resident of Japan who learned these things the hard way — preparing for the Japanese driving test and learning everyday Japanese. Everything here is free, made to help newcomers live in Japan more easily.</p>
       </div>
 
-      <div class="f-col">
+      <div class="f-col" id="contact">
         <h3>Contact Us</h3>
         <p>Email: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
         <p>Message us on Facebook:</p>
@@ -703,6 +778,52 @@
   for (var i = 0; i < links.length; i++){
     var id = links[i].getAttribute("data-fb").split("|").join("");
     links[i].setAttribute("href", fbBase + id);
+  }
+})();
+</script>
+<script>
+(function(){
+  /* Header menu: hamburger panel on phones + Schools dropdown (tap/click;
+     desktop also opens on hover via CSS). */
+  var navToggle = document.getElementById('nav-toggle');
+  var mainNav = document.getElementById('main-nav');
+  var schoolsItem = document.getElementById('schools-item');
+  var schoolsBtn = document.getElementById('schools-btn');
+  if (!navToggle || !mainNav || !schoolsItem || !schoolsBtn) return;
+
+  function closeSchools(){
+    schoolsItem.classList.remove('open');
+    schoolsBtn.setAttribute('aria-expanded', 'false');
+  }
+  function closePanel(){
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    closeSchools();
+  }
+
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) closeSchools();
+  });
+
+  schoolsBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = schoolsItem.classList.toggle('open');
+    schoolsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  document.addEventListener('click', function(e){
+    if (!schoolsItem.contains(e.target)) closeSchools();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeSchools(); closePanel(); }
+  });
+
+  var navLinks = mainNav.querySelectorAll('a');
+  for (var i = 0; i < navLinks.length; i++){
+    navLinks[i].addEventListener('click', function(){ closePanel(); });
   }
 })();
 </script>
