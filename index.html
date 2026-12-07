@@ -417,6 +417,12 @@
             <!-- Schools list — to add a future school, copy one <li> line below and change its name, link and domain. -->
             <li><a href="https://drive.peakademy.com"><span class="school-name">Japan Drive Sensei</span><span class="school-domain">drive.peakademy.com</span></a></li>
             <li><a href="https://nihongo.peakademy.com"><span class="school-name">Nihongo Buddy</span><span class="school-domain">nihongo.peakademy.com</span></a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown" id="guides-item">
+          <button type="button" class="nav-link dropdown-btn" id="guides-btn" aria-expanded="false" aria-haspopup="true">Guides <span class="chev" aria-hidden="true">▾</span></button>
+          <ul class="dropdown" aria-labelledby="guides-btn">
+            <!-- Guides list — to add a future guide, copy one <li> line below and change its name, link and domain. -->
             <li><a href="https://gaimenkirikae.peakademy.com"><span class="school-name">Gaimen Kirikae</span><span class="school-domain">gaimenkirikae.peakademy.com</span></a></li>
             <li><a href="https://guides.peakademy.com"><span class="school-name">Japan Life Guides</span><span class="school-domain">guides.peakademy.com</span></a></li>
           </ul>
@@ -784,42 +790,57 @@
 </script>
 <script>
 (function(){
-  /* Header menu: hamburger panel on phones + Schools dropdown (tap/click;
-     desktop also opens on hover via CSS). */
+  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides;
+     tap/click — desktop also opens on hover via CSS). */
   var navToggle = document.getElementById('nav-toggle');
   var mainNav = document.getElementById('main-nav');
-  var schoolsItem = document.getElementById('schools-item');
-  var schoolsBtn = document.getElementById('schools-btn');
-  if (!navToggle || !mainNav || !schoolsItem || !schoolsBtn) return;
+  var dropdownItems = mainNav ? mainNav.querySelectorAll('.has-dropdown') : [];
+  if (!navToggle || !mainNav || !dropdownItems.length) return;
 
-  function closeSchools(){
-    schoolsItem.classList.remove('open');
-    schoolsBtn.setAttribute('aria-expanded', 'false');
+  function closeDropdown(item){
+    item.classList.remove('open');
+    var btn = item.querySelector('.dropdown-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  function closeDropdowns(){
+    for (var i = 0; i < dropdownItems.length; i++) closeDropdown(dropdownItems[i]);
   }
   function closePanel(){
     mainNav.classList.remove('open');
     navToggle.setAttribute('aria-expanded', 'false');
-    closeSchools();
+    closeDropdowns();
   }
 
   navToggle.addEventListener('click', function(){
     var open = mainNav.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (!open) closeSchools();
+    if (!open) closeDropdowns();
   });
 
-  schoolsBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    var open = schoolsItem.classList.toggle('open');
-    schoolsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+  for (var j = 0; j < dropdownItems.length; j++){
+    (function(item){
+      var btn = item.querySelector('.dropdown-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var wasOpen = item.classList.contains('open');
+        closeDropdowns();
+        if (!wasOpen){
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    })(dropdownItems[j]);
+  }
 
   document.addEventListener('click', function(e){
-    if (!schoolsItem.contains(e.target)) closeSchools();
+    for (var i = 0; i < dropdownItems.length; i++){
+      if (!dropdownItems[i].contains(e.target)) closeDropdown(dropdownItems[i]);
+    }
   });
 
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape'){ closeSchools(); closePanel(); }
+    if (e.key === 'Escape'){ closeDropdowns(); closePanel(); }
   });
 
   var navLinks = mainNav.querySelectorAll('a');
