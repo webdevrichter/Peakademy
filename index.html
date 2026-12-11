@@ -437,6 +437,13 @@
             <li><a href="https://guides.peakademy.com"><span class="school-name">Japan Life Guides</span><span class="school-domain">guides.peakademy.com</span></a></li>
           </ul>
         </li>
+        <li class="has-dropdown" id="tools-item">
+          <button type="button" class="nav-link dropdown-btn" id="tools-btn" aria-expanded="false" aria-haspopup="true">Tools <span class="chev" aria-hidden="true">▾</span></button>
+          <ul class="dropdown" aria-labelledby="tools-btn">
+            <!-- Tools list — to add a future tool, copy one <li> line below and change its name, link and domain. -->
+            <li><a href="https://translator.peakademy.com"><span class="school-name">Translator</span><span class="school-domain">translator.peakademy.com</span></a></li>
+          </ul>
+        </li>
         <li><a class="nav-link" href="#about">About</a></li>
         <li><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
@@ -857,7 +864,7 @@
 </script>
 <script>
 (function(){
-  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides;
+  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides, Tools;
      tap/click — desktop also opens on hover via CSS). */
   var navToggle = document.getElementById('nav-toggle');
   var mainNav = document.getElementById('main-nav');
