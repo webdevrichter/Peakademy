@@ -289,7 +289,6 @@
   .dropdown{list-style:none;margin:0;padding:8px;min-width:272px;border-radius:14px;display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:60}
   .dropdown li{margin:0}
   .dropdown a{display:flex;flex-direction:column;gap:1px;padding:11px 12px;border-radius:10px;text-decoration:none;min-height:44px;justify-content:center}
-.dropdown .coming-soon{display:flex;flex-direction:column;gap:1px;padding:11px 12px;border-radius:10px;min-height:44px;justify-content:center;opacity:.55;cursor:default}
   .dropdown .school-name{font-weight:700;font-size:.96rem;line-height:1.25}
   .dropdown .school-domain{font-size:.8rem;line-height:1.3;opacity:.78;font-weight:600}
   .has-dropdown.open .dropdown{display:block}
@@ -443,13 +442,6 @@
           <ul class="dropdown" aria-labelledby="tools-btn">
             <!-- Tools list — to add a future tool, copy one <li> line below and change its name, link and domain. -->
             <li><a href="https://translator.peakademy.com"><span class="school-name">Translator</span><span class="school-domain">translator.peakademy.com</span></a></li>
-          </ul>
-        </li>
-        <li class="has-dropdown" id="skills-item">
-          <button type="button" class="nav-link dropdown-btn" id="skills-btn" aria-expanded="false" aria-haspopup="true">Skills <span class="chev" aria-hidden="true">▾</span></button>
-          <ul class="dropdown" aria-labelledby="skills-btn">
-            <!-- Skills list — to add a future skill course, copy one <li> line below and change its name, link and domain. -->
-            <li><span class="coming-soon" aria-disabled="true"><span class="school-name">Coding (Coming Soon)</span></span></li>
           </ul>
         </li>
         <li><a class="nav-link" href="#about">About</a></li>
@@ -872,7 +864,7 @@
 </script>
 <script>
 (function(){
-  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides, Tools, Skills;
+  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides, Tools;
      tap/click — desktop also opens on hover via CSS). */
   var navToggle = document.getElementById('nav-toggle');
   var mainNav = document.getElementById('main-nav');
