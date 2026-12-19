@@ -438,6 +438,14 @@
             <li><a href="https://guides.peakademy.com"><span class="school-name">Japan Life Guides</span><span class="school-domain">guides.peakademy.com</span></a></li>
           </ul>
         </li>
+        <li class="has-dropdown" id="other-schools-item">
+          <button type="button" class="nav-link dropdown-btn" id="other-schools-btn" aria-expanded="false" aria-haspopup="true">Other Schools <span class="chev" aria-hidden="true">▾</span></button>
+          <ul class="dropdown" aria-labelledby="other-schools-btn">
+            <!-- Other Schools list — to add a future school, copy one <li> line below and change its name, link and domain. -->
+            <li><a href="https://eps.peakademy.com"><span class="school-name">EPS Korean</span><span class="school-domain">eps.peakademy.com</span></a></li>
+            <li><a href="#other-schools"><span class="school-name">All Other Schools</span><span class="school-domain">peakademy.com</span></a></li>
+          </ul>
+        </li>
         <li class="has-dropdown" id="tools-item">
           <button type="button" class="nav-link dropdown-btn" id="tools-btn" aria-expanded="false" aria-haspopup="true">Tools <span class="chev" aria-hidden="true">▾</span></button>
           <ul class="dropdown" aria-labelledby="tools-btn">
@@ -668,7 +676,7 @@
 </section>
 
 <!-- ======== OTHER SCHOOLS ======== -->
-<section class="block" aria-labelledby="other-schools-h">
+<section class="block" id="other-schools" aria-labelledby="other-schools-h">
   <svg class="seigaiha-bg" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#seigaiha)"/></svg>
   <svg class="petal-bg" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#petalpat)"/></svg>
   <div class="wrap">
@@ -901,7 +909,7 @@
 </script>
 <script>
 (function(){
-  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides, Tools;
+  /* Header menu: hamburger panel on phones + dropdowns (Schools, Guides, Other Schools, Tools;
      tap/click — desktop also opens on hover via CSS). */
   var navToggle = document.getElementById('nav-toggle');
   var mainNav = document.getElementById('main-nav');
